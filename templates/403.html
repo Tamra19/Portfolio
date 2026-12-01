@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}403 - Access Forbidden{% endblock %}
+
+{% block content %}
+<div class="container py-5 my-auto text-center" style="min-height: 65vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 fs-6 mb-3">Error 403</span>
+    <h1 class="display-3 fw-bold mb-3" style="letter-spacing: -0.04em;">Access Forbidden</h1>
+    <p class="lead text-muted mb-4" style="max-width: 520px;">
+        You do not have permission to access this resource or your security token has expired.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{% url 'home' %}" class="btn btn-primary px-4 py-2">
+            Back to Home
+        </a>
+        <a href="{% url 'contact' %}" class="btn btn-outline-primary px-4 py-2">
+            Contact Support
+        </a>
+    </div>
+</div>
+{% endblock %}

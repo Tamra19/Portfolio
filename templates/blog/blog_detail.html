@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} | Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'blog:blog_list' %}">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ post.title|truncatechars:30 }}</li>
+              </ol>
+            </nav>
+
+            <h1 class="display-5 fw-bold mt-4 mb-3">{{ post.title }}</h1>
+            
+            <div class="d-flex align-items-center text-muted mb-4">
+                <span>{{ post.publication_date|date:"F j, Y" }}</span>
+                <span class="mx-2">&bull;</span>
+                <div>
+                    {% for tag in post.get_tags_list %}
+                    <span class="badge bg-light text-dark border me-1">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if post.featured_image %}
+            <img src="{{ post.featured_image.url }}" class="img-fluid rounded shadow-sm mb-5 w-100" alt="{{ post.title }}">
+            {% endif %}
+
+            <!-- Main Content -->
+            <div class="blog-content fs-5 lh-lg">
+                <!-- Using safe because content could be HTML generated from Markdown in admin -->
+                {{ post.content|safe|linebreaks }}
+            </div>
+            
+            <div class="mt-5 pt-4 border-top text-center">
+                <a href="{% url 'blog:blog_list' %}" class="btn btn-outline-primary">&larr; Back to Blog</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

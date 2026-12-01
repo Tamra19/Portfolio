@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}500 - Server Error{% endblock %}
+
+{% block content %}
+<div class="container py-5 my-auto text-center" style="min-height: 65vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 fs-6 mb-3">Error 500</span>
+    <h1 class="display-3 fw-bold mb-3" style="letter-spacing: -0.04em;">Something Went Wrong</h1>
+    <p class="lead text-muted mb-4" style="max-width: 520px;">
+        An unexpected error occurred on the server. Our technical team has been notified, and we are working to resolve it quickly.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{% url 'home' %}" class="btn btn-primary px-4 py-2">
+            Back to Home
+        </a>
+        <a href="{% url 'contact' %}" class="btn btn-outline-primary px-4 py-2">
+            Report Issue
+        </a>
+    </div>
+</div>
+{% endblock %}

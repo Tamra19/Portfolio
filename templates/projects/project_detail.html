@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} | Projects{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'projects:project_list' %}">Projects</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="row mt-4">
+        <div class="col-lg-8">
+            <h1 class="mb-3">{{ project.title }}</h1>
+            <div class="mb-4">
+                {% for tech in project.get_technologies_list %}
+                    <span class="badge bg-primary fs-6 me-2 mb-2">{{ tech }}</span>
+                {% endfor %}
+            </div>
+            
+            {% if project.thumbnail %}
+                <img src="{{ project.thumbnail.url }}" class="img-fluid rounded shadow-sm mb-5" alt="{{ project.title }}">
+            {% endif %}
+            
+            <div class="project-content fs-5">
+                {{ project.detailed_description|linebreaks }}
+            </div>
+
+            {% if project.images.exists %}
+            <div class="mt-5">
+                <h3 class="mb-4">Project Gallery</h3>
+                
+                <!-- Inline Carousel -->
+                <div id="projectCarousel" class="carousel slide shadow-sm rounded overflow-hidden" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        {% for p_image in project.images.all %}
+                        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                            <img src="{{ p_image.image.url }}" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="{{ p_image.caption }}">
+                            {% if p_image.caption %}
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                <p class="mb-0 text-white">{{ p_image.caption }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% if project.images.count > 1 %}
+                    <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon p-4 bg-dark bg-opacity-75 rounded-circle" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon p-4 bg-dark bg-opacity-75 rounded-circle" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if project.video_walkthrough %}
+            <div class="mt-5">
+                <h3 class="mb-4">Video Walkthrough</h3>
+                <div class="rounded overflow-hidden shadow-sm">
+                    <video class="w-100 d-block" controls controlsList="nodownload">
+                        <source src="{{ project.video_walkthrough.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-lg-4 mt-5 mt-lg-0">
+            <div class="card shadow-sm sticky-lg-top" style="top: 2rem;">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">Project Details</h5>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3"><strong>Category:</strong> {{ project.category.name|default:"N/A" }}</li>
+                        <li class="mb-3"><strong>Date:</strong> {{ project.date|date:"F Y" }}</li>
+                    </ul>
+                    
+                    <div class="d-grid gap-2">
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn btn-dark" target="_blank">View on GitHub</a>
+                        {% endif %}
+                        
+                        {% if project.live_demo_url %}
+                        <a href="{{ project.live_demo_url }}" class="btn btn-success" target="_blank">View Live Demo</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
