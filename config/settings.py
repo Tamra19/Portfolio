@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 from decouple import config, Csv
 import dj_database_url
@@ -108,7 +109,21 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static']
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+TESTING = 'test' in sys.argv
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': (
+            'whitenoise.storage.CompressedStaticFilesStorage'
+            if TESTING
+            else 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+        ),
+    },
+}
 
 # Media files (User uploads)
 MEDIA_URL = '/media/'
@@ -122,6 +137,7 @@ CLOUDINARY_API_SECRET = config('CLOUDINARY_API_SECRET', default='')
 USE_CLOUDINARY = bool(CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET)
 
 if USE_CLOUDINARY:
+    # Keep django.contrib.staticfiles before cloudinary_storage so Django/WhiteNoise handles collectstatic
     INSTALLED_APPS += [
         'cloudinary_storage',
         'cloudinary',
@@ -131,7 +147,9 @@ if USE_CLOUDINARY:
         'API_KEY': CLOUDINARY_API_KEY,
         'API_SECRET': CLOUDINARY_API_SECRET,
     }
-    DEFAULT_FILE_STORAGE = 'core.storage.SmartMediaCloudinaryStorage'
+    STORAGES['default'] = {
+        'BACKEND': 'core.storage.SmartMediaCloudinaryStorage',
+    }
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
