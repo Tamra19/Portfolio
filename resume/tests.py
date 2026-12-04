@@ -1,4 +1,7 @@
 import tempfile
+import unittest
+from unittest.mock import MagicMock, patch
+from django.conf import settings
 from django.core.files.base import ContentFile
 from django.core.files.storage import Storage
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -81,3 +84,35 @@ class ResumeViewsTest(TestCase):
                 resume.file.storage.delete(resume.file.name)
                 response = self.client.get(reverse('resume:download_resume'))
                 self.assertEqual(response.status_code, 404)
+
+
+@unittest.skipUnless(settings.USE_CLOUDINARY, "Cloudinary credentials not configured")
+class SmartMediaCloudinaryStorageTest(TestCase):
+    def test_open_falls_back_to_private_download_on_401(self):
+        import cloudinary
+        from core.storage import SmartMediaCloudinaryStorage
+
+        cloudinary.config(cloud_name='demo', api_key='123', api_secret='abc', secure=True)
+        storage = SmartMediaCloudinaryStorage()
+
+        resp_401 = MagicMock(status_code=401)
+        resp_200 = MagicMock(status_code=200, content=b'%PDF-1.4 signed fallback')
+
+        with patch('core.storage.requests.get', side_effect=[resp_401, resp_200]) as mock_get:
+            opened = storage._open('media/resumes/cv_123.pdf')
+            self.assertEqual(opened.read(), b'%PDF-1.4 signed fallback')
+            self.assertEqual(mock_get.call_count, 2)
+            self.assertIn('api.cloudinary.com', mock_get.call_args_list[1].args[0])
+
+    def test_upload_sets_explicit_public_id_with_path(self):
+        from core.storage import SmartMediaCloudinaryStorage
+
+        storage = SmartMediaCloudinaryStorage()
+        with patch('core.storage.cloudinary.uploader.upload', return_value={'public_id': 'media/resumes/cv_abcd1234.pdf'}) as mock_upload:
+            content = SimpleUploadedFile('cv.pdf', b'%PDF-1.4')
+            storage._upload('media/resumes/cv.pdf', content)
+            kwargs = mock_upload.call_args.kwargs
+            self.assertEqual(kwargs['resource_type'], 'raw')
+            self.assertTrue(kwargs['public_id'].startswith('media/resumes/cv_'))
+            self.assertTrue(kwargs['public_id'].endswith('.pdf'))
+            self.assertNotIn('folder', kwargs)
