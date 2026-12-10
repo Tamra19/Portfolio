@@ -26,6 +26,17 @@ class CoreViewsTest(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertTemplateUsed(response, '404.html')
 
+    def test_blog_section_removed(self):
+        home_response = self.client.get(reverse('home'))
+        self.assertNotContains(home_response, '/blog/')
+
+        blog_response = self.client.get('/blog/')
+        self.assertEqual(blog_response.status_code, 404)
+
+        sitemap_response = self.client.get('/sitemap.xml')
+        self.assertEqual(sitemap_response.status_code, 200)
+        self.assertNotContains(sitemap_response, '/blog/')
+
 class ContactFormTest(TestCase):
     def test_valid_contact_form(self):
         data = {

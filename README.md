@@ -8,7 +8,6 @@ A production-ready personal developer portfolio built with Django, PostgreSQL, a
 *   **Skills & Certifications:** Highlight technical competencies and verified credentials.
 *   **Resume Download:** Easily upload and serve resume PDFs.
 *   **Contact Form:** Secure email forwarding via SMTP.
-*   *(Optional)* **Blog:** Integrated blogging system for technical writing.
 
 ## Technology Stack
 *   **Backend:** Python 3.12+, Django 5.x
@@ -74,7 +73,6 @@ Visit `http://127.0.0.1:8000` to see the site, and `http://127.0.0.1:8000/admin`
 *   `projects/`: Projects app.
 *   `experience/`: Experience and Education app.
 *   `resume/`: Skills, Certifications, and Resume app.
-*   `blog/`: Technical blog app.
 *   `templates/`: Global HTML templates.
 *   `static/`: Global CSS, JavaScript, and Images.
 *   `media/`: User-uploaded content (projects, resumes).
