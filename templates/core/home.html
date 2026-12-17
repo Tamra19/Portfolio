@@ -1,15 +1,19 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
-<section class="py-5 text-center container">
-  <div class="row py-lg-5">
-    <div class="col-lg-8 col-md-10 mx-auto">
-      <h1 class="fw-light">Python & AI Developer</h1>
-      <p class="lead text-muted">Building practical software, AI-powered applications, and automation systems with Python.</p>
-      <p>
-        <a href="{% url 'projects:project_list' %}" class="btn btn-primary my-2">View Projects</a>
-        <a href="{% url 'contact' %}" class="btn btn-outline-secondary my-2">Contact Me</a>
-      </p>
+<section class="hero-section d-flex align-items-center" style="background-image: url('{% static 'images/hero-bg.jpg' %}');">
+  <div class="hero-overlay"></div>
+  <div class="container position-relative hero-content py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6 col-md-9 mx-auto mx-lg-0 text-center text-lg-start">
+        <h1 class="display-4 fw-bold hero-title mb-3">Python &amp; AI Developer</h1>
+        <p class="lead hero-subtitle mb-4">Building practical software, AI-powered applications, and automation systems with Python.</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+          <a href="{% url 'projects:project_list' %}" class="btn btn-primary btn-lg px-4">View Projects</a>
+          <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg px-4">Contact Me</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

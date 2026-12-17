@@ -12,6 +12,7 @@ class CoreViewsTest(TestCase):
     def test_home_page_status_code(self):
         response = self.client.get(reverse('home'))
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'hero-bg')
 
     def test_about_page_status_code(self):
         response = self.client.get(reverse('about'))
